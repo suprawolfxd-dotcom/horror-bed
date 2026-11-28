@@ -324,12 +324,15 @@ const Ending: React.FC<{ f: number }> = ({ f }) => {
 export const HorrorBedroom: React.FC = () => {
   const f = useCurrentFrame();
   const T = useTextures();
+  const showScene = f < 75 || (f >= 150 && f < 480) || (f >= 570 && f < 668);
   if (!T) return null;
   return (
     <AbsoluteFill style={{ background: "#05060a" }}>
-      <ThreeCanvas width={2160} height={3840} style={{ position: "absolute", left: 0, top: 0, transform: "scale(0.5)", transformOrigin: "0 0" }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping }} camera={{ fov: 70, near: 0.02, far: 80 }}>
-        <Room T={T} f={f} />
-      </ThreeCanvas>
+      {showScene && (
+        <ThreeCanvas width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping }} camera={{ fov: 70, near: 0.02, far: 80 }}>
+          <Room T={T} f={f} />
+        </ThreeCanvas>
+      )}
       {f < 75 && <AbsoluteFill style={{ mixBlendMode: "screen", background: "radial-gradient(circle at 50% 78%, rgba(120,170,255,0.35) 0px, rgba(40,70,120,0.12) 380px, rgba(0,0,0,0) 900px)" }} />}
       {f >= 75 && f < 150 && <PhotoPhone variant="A" />}
       {f >= 480 && f < 570 && <PhotoPhone variant="B" />}

@@ -460,7 +460,7 @@ export const UsaTent: React.FC = () => {
   if (!T) return null;
   return (
     <AbsoluteFill style={{ background: "#1a1008" }}>
-      <ThreeCanvas width={2160} height={3840} style={{ position: "absolute", left: 0, top: 0, transform: "scale(0.5)", transformOrigin: "0 0" }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping }} camera={{ fov: 66, near: 0.02, far: 150 }}>
+      <ThreeCanvas width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping }} camera={{ fov: 66, near: 0.02, far: 150 }}>
         <Scene T={T} t={t} />
       </ThreeCanvas>
       {/* lantern glow + soft vignette (POV) */}
